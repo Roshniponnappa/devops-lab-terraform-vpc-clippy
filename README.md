@@ -66,7 +66,7 @@ curl -s https://checkip.amazonaws.com
 
 <p align="center"><img src="assets/gifs/recon.gif?v=6ccb70cb" width="640" alt="Terminal recording: verify.sh on the starter passing the repository checks and failing because no VPC exists yet"></p>
 
-Open the file with `nano terraform/main.tf` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes). In `main.tf` do TODO 1 and 2. Create the VPC (CIDR from `var.vpc_cidr`), the internet gateway and **two** public subnets in **two different availability zones**.
+Open the file with `nano terraform/main.tf` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes). The VPC and the internet gateway are already written in `main.tf` as an example: read them first, they show what every resource block looks like and how one refers to another (`aws_vpc.main.id`). Then do TODO 1 and 2: the list of availability zones, and **two** public subnets in **two different availability zones**.
 
 Rules:
 

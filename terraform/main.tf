@@ -35,9 +35,20 @@ data "aws_ssm_parameter" "ubuntu" {
 
 # TODO 1: a data source for the availability zones of the region (state = "available").
 
-# TODO 2: the network
-#   - aws_vpc (CIDR from var.vpc_cidr, DNS hostnames on)
-#   - aws_internet_gateway
+# Example (done for you): the VPC and its internet gateway. Read how a resource block looks:
+#   resource "TYPE" "NAME" { settings }   and another resource refers to it as TYPE.NAME.id
+resource "aws_vpc" "main" {
+  cidr_block           = var.vpc_cidr
+  enable_dns_hostnames = true
+  tags                 = { Name = "clippy-staging" }
+}
+
+resource "aws_internet_gateway" "igw" {
+  vpc_id = aws_vpc.main.id # "the id of the VPC above"
+  tags   = { Name = "clippy-staging" }
+}
+
+# TODO 2: the rest of the network (use aws_vpc.main.id and aws_internet_gateway.igw.id, like the example)
 #   - TWO public subnets, in two DIFFERENT availability zones, without copying the block twice
 #     (count or for_each). Give each a /24 carved out of the VPC range with cidrsubnet().
 #   - one route table with 0.0.0.0/0 -> the internet gateway, associated with both subnets
