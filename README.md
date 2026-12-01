@@ -10,7 +10,7 @@
 
 1. **Fork** this repository to your own GitHub account (button at the top right).
 2. Clone **your fork** in your Ubuntu environment (WSL on Windows, your OrbStack machine on Mac).
-3. Read the lab below (the same text is in [`LAB.md`](LAB.md)) and follow the mission.
+3. Read the lab below (the same text is in [`LAB.md`](LAB.md)) and follow the mission. A word in angle brackets in a command, like `<handle>` or `<id>`, is a placeholder: replace it, brackets included, with your own value.
 4. Answer the questions in [`SUBMISSION.md`](SUBMISSION.md). Where a question asks for output, paste it in a code block. No screenshots needed.
 5. Commit and push. Open the **Actions** tab of your fork (click *I understand my workflows, go ahead and enable them* the first time). The **Lab check** shows what is still missing.
 6. When the check is green, **submit the URL of your fork** in the course platform.
@@ -20,15 +20,17 @@
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
+**In short:** Clippy's staging server was built by clicking in the console, and nobody can rebuild it. You write it as Terraform code (a network, a firewall and a server), then delete everything and rebuild it with one command.
+
+| You start with | You finish with |
+|----------------|-----------------|
+| a `terraform/` folder with the provider and a list of `TODO`s | a VPC, two subnets, a firewall and a server running Clippy, destroyed and rebuilt identically, and a clean teardown |
+
 ## 🎬 The situation
 
 <p align="center"><img src="assets/gifs/situation.gif?v=fd3917da" width="300" alt="A network destroyed and rebuilt identically from code"></p>
 
-**Fire drill.** The staging server is gone, and the person who built it is on holiday.
-
-Last quarter somebody built Clippy's staging environment by clicking through the console. A disk filled up, nobody could rebuild it, and nobody knew which subnet, which security group rules, which image or which commands had been used. The team cannot test releases before customers see them.
-
-The drill is simple: write the staging environment as Terraform so that it can be created, destroyed and created again **identically**, by anyone, with one command. The real test of Infrastructure as Code is not that it works once. It is that you can delete everything and get it back.
+The staging server is gone, and the person who built it by hand is on holiday. Nobody knows which subnet, rules, image or commands were used, so the team cannot test releases. Your fire drill: write it as code, so anyone can delete everything and get it back.
 
 > [!IMPORTANT]
 > **Your mission**
@@ -64,7 +66,7 @@ curl -s https://checkip.amazonaws.com
 
 <p align="center"><img src="assets/gifs/recon.gif?v=6ccb70cb" width="640" alt="Terminal recording: verify.sh on the starter passing the repository checks and failing because no VPC exists yet"></p>
 
-In `main.tf` do TODO 1 and 2. Create the VPC (CIDR from `var.vpc_cidr`), the internet gateway and **two** public subnets in **two different availability zones**.
+Open the file with `nano terraform/main.tf` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes). In `main.tf` do TODO 1 and 2. Create the VPC (CIDR from `var.vpc_cidr`), the internet gateway and **two** public subnets in **two different availability zones**.
 
 Rules:
 

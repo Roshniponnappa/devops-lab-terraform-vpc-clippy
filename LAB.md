@@ -1,12 +1,14 @@
 # LAB | Terraform: Clippy Staging, Rebuilt from Zero
 
+**In short:** Clippy's staging server was built by clicking in the console, and nobody can rebuild it. You write it as Terraform code (a network, a firewall and a server), then delete everything and rebuild it with one command.
+
+| You start with | You finish with |
+|----------------|-----------------|
+| a `terraform/` folder with the provider and a list of `TODO`s | a VPC, two subnets, a firewall and a server running Clippy, destroyed and rebuilt identically, and a clean teardown |
+
 ## The situation
 
-**Fire drill.** The staging server is gone, and the person who built it is on holiday.
-
-Last quarter somebody built Clippy's staging environment by clicking through the console. A disk filled up, nobody could rebuild it, and nobody knew which subnet, which security group rules, which image or which commands had been used. The team cannot test releases before customers see them.
-
-The drill is simple: write the staging environment as Terraform so that it can be created, destroyed and created again **identically**, by anyone, with one command. The real test of Infrastructure as Code is not that it works once. It is that you can delete everything and get it back.
+The staging server is gone, and the person who built it by hand is on holiday. Nobody knows which subnet, rules, image or commands were used, so the team cannot test releases. Your fire drill: write it as code, so anyone can delete everything and get it back.
 
 > **Your mission**
 > - Write the network: a VPC, an internet gateway and **two public subnets in two availability zones** (without copy-pasting a block)
@@ -37,7 +39,7 @@ curl -s https://checkip.amazonaws.com
 
 ## Part 1 - The network
 
-In `main.tf` do TODO 1 and 2. Create the VPC (CIDR from `var.vpc_cidr`), the internet gateway and **two** public subnets in **two different availability zones**.
+Open the file with `nano terraform/main.tf` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes). In `main.tf` do TODO 1 and 2. Create the VPC (CIDR from `var.vpc_cidr`), the internet gateway and **two** public subnets in **two different availability zones**.
 
 Rules:
 
