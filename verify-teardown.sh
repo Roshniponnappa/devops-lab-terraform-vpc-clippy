@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Proves the lab left nothing in AWS. Run with: ./verify-teardown.sh
+export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1   # this lab lives in us-east-1, whatever your CLI default is
 set -u
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text 2>/dev/null) || { echo "No working AWS credentials." >&2; exit 1; }
-echo "Checking account $ACCOUNT, region $(aws configure get region)"
+echo "Checking account $ACCOUNT, region $AWS_REGION"
 pass=0; failn=0
 check() { local d="$1"; shift; if "$@" >/dev/null 2>&1; then echo "PASS  $d"; pass=$((pass+1)); else echo "FAIL  $d"; failn=$((failn+1)); fi; }
 empty() { local r; r=$(eval "$1" 2>/dev/null); [ -z "$r" ] || [ "$r" = None ]; }

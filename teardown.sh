@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Destroys everything this lab created. Run with: ./teardown.sh
+export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1   # this lab lives in us-east-1, whatever your CLI default is
 set -u
 cd "$(dirname "$0")/terraform" 2>/dev/null || { echo "No terraform/ directory." >&2; exit 1; }
 aws sts get-caller-identity >/dev/null 2>&1 || { echo "No working AWS credentials." >&2; exit 1; }

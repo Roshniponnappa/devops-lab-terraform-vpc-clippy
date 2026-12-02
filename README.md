@@ -47,6 +47,20 @@ The staging server is gone, and the person who built it by hand is on holiday. N
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
+## Words you will meet
+
+| Word | In plain words |
+|------|----------------|
+| **resource / data source** | a resource is something Terraform creates; a data source only *reads* something that exists (for example the list of availability zones) |
+| **variable / output** | an input you can change without editing the code / a value Terraform prints at the end |
+| **VPC, subnet, internet gateway** | your private network, a slice of it, and its door to the internet |
+| **security group** | the firewall of a server |
+| **user data** | a script the server runs once, as root, the first time it boots |
+| **`count`** | makes several copies of a resource from one block |
+| **`terraform plan` / `apply` / `destroy`** | show what would change / do it / remove everything |
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
 ## Part 0 - Look before you write
 
 1. **Fork** this repository and clone it. Open `terraform/`: `main.tf` has the provider and a list of `TODO`s, `variables.tf` and `outputs.tf` are mostly empty, and `userdata.sh.tftpl` is provided complete.
