@@ -63,9 +63,20 @@ The staging server is gone, and the person who built it by hand is on holiday. N
 
 ## Part 0 - Look before you write
 
-1. **Fork** this repository and clone it. Open `terraform/`: `main.tf` has the provider and a list of `TODO`s, `variables.tf` and `outputs.tf` are mostly empty, and `userdata.sh.tftpl` is provided complete.
-2. Read `userdata.sh.tftpl`. It is a shell script that the server runs **once, as root, the first time it boots**. What does it install? How does it start Clippy? Which line asks the instance for its own public IP, and why does it first ask for a token (this is IMDSv2)?
-3. Get your public IP; you will need it:
+1. **Fork** this repository and clone it.
+
+Before you start, check your tools (the Day 4 lesson shows how to install Terraform):
+
+```bash
+terraform version   # 1.10 or newer
+aws sts get-caller-identity
+```
+
+If `terraform` is not found, the lab's check scripts will stop with "Terraform is not installed". Install it first.
+
+2. Open `terraform/`: `main.tf` has the provider and a list of `TODO`s, `variables.tf` and `outputs.tf` are mostly empty, and `userdata.sh.tftpl` is provided complete.
+3. Read `userdata.sh.tftpl`. It is a shell script that the server runs **once, as root, the first time it boots**. What does it install? How does it start Clippy? Which line asks the instance for its own public IP, and why does it first ask for a token (this is IMDSv2)?
+4. Get your public IP; you will need it:
 
 ```bash
 curl -s https://checkip.amazonaws.com
