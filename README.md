@@ -108,6 +108,43 @@ terraform console
 
 - One route table with `0.0.0.0/0` to the internet gateway, associated with **both** subnets.
 
+<details>
+<summary>Stuck? The network, with gaps</summary>
+
+Put this in `main.tf`, under the example, and fill in every `___`.
+
+```hcl
+data "aws_availability_zones" "available" {
+  state = "___"
+}
+
+resource "aws_subnet" "public" {
+  count                   = ___                      # how many subnets
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = cidrsubnet(var.vpc_cidr, 8, ___)
+  availability_zone       = data.aws_availability_zones.available.names[___]
+  map_public_ip_on_launch = ___
+}
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.main.id
+  route {
+    cidr_block = "___"
+    gateway_id = ___
+  }
+}
+
+resource "aws_route_table_association" "public" {
+  count          = ___
+  subnet_id      = aws_subnet.public[___].id
+  route_table_id = ___
+}
+```
+
+`count.index` is the number of the current copy: 0 for the first, 1 for the second.
+
+</details>
+
 Run `terraform plan` and read it. Count the resources before you apply.
 
 > [!NOTE]
@@ -127,6 +164,55 @@ export TF_VAR_my_ip_cidr="$(curl -s https://checkip.amazonaws.com)/32"
 
 Then TODO 3: the security group with the three rules (HTTP from everywhere, SSH from `var.my_ip_cidr` only, all traffic out).
 
+<details>
+<summary>Stuck? The variable and the firewall, with gaps</summary>
+
+In `variables.tf`:
+
+```hcl
+variable "my_ip_cidr" {
+  type = string
+  validation {
+    condition     = can(cidrhost(___, 0))
+    error_message = "my_ip_cidr must be a CIDR such as 203.0.113.7/32."
+  }
+}
+```
+
+In `main.tf`:
+
+```hcl
+resource "aws_security_group" "clippy" {
+  name        = "clippy-staging"
+  description = "Clippy staging server"
+  vpc_id      = ___
+}
+
+resource "aws_vpc_security_group_ingress_rule" "http" {
+  security_group_id = aws_security_group.clippy.id
+  cidr_ipv4         = "___"
+  ip_protocol       = "tcp"
+  from_port         = ___
+  to_port           = ___
+}
+
+resource "aws_vpc_security_group_ingress_rule" "ssh" {
+  security_group_id = aws_security_group.clippy.id
+  cidr_ipv4         = ___
+  ip_protocol       = "tcp"
+  from_port         = ___
+  to_port           = ___
+}
+
+resource "aws_vpc_security_group_egress_rule" "all" {
+  security_group_id = aws_security_group.clippy.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"        # every protocol
+}
+```
+
+</details>
+
 > [!NOTE]
 > **Think** Why must `my_ip_cidr` have no default? What would a default of `0.0.0.0/0` mean for everybody who forgets to set it? And what happens to your SSH access the day your internet provider changes your address?
 
@@ -135,6 +221,42 @@ Then TODO 3: the security group with the three rules (HTTP from everywhere, SSH 
 ## Part 3 - The server
 
 TODO 4: the `aws_instance`. Read the TODO list carefully: size, image, subnet, IMDSv2, `templatefile()`, the name tag, and `depends_on` for the route table association. Add the outputs (TODO 6).
+
+<details>
+<summary>Stuck? The server and the outputs, with gaps</summary>
+
+In `main.tf`:
+
+```hcl
+resource "aws_instance" "clippy" {
+  ami                    = data.aws_ssm_parameter.ubuntu.value
+  instance_type          = "___"
+  subnet_id              = aws_subnet.public[___].id
+  vpc_security_group_ids = [___]
+  user_data              = templatefile("${path.module}/userdata.sh.tftpl", { clippy_ref = "___" })
+
+  metadata_options {
+    http_tokens = "___"           # this is what turns IMDSv2 on
+  }
+
+  tags       = { Name = "___" }
+  depends_on = [___]              # the route to the internet must exist first
+}
+```
+
+In `outputs.tf`:
+
+```hcl
+output "url" {
+  value = "http://${___}/"
+}
+
+output "subnet_ids" {
+  value = aws_subnet.public[*].id
+}
+```
+
+</details>
 
 ```bash
 terraform fmt
